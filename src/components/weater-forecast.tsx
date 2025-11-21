@@ -74,7 +74,7 @@ export function WeatherForecast({ data }: WeatherForecastProps) {
           {nextDays.map((day) => (
             <div
               key={day.date}
-              className="grid grid-cols-3 items-center gap-4 rounded-lg border p-4"
+              className="flex flex-col gap-3 rounded-lg border p-4 sm:grid sm:grid-cols-3 sm:items-center"
             >
               {/* Gün + açıklama */}
               <div>
@@ -90,7 +90,7 @@ export function WeatherForecast({ data }: WeatherForecastProps) {
               </div>
 
               {/* Min - Max */}
-              <div className="flex justify-center gap-4">
+              <div className="flex justify-start sm:justify-center gap-4">
                 <span className="flex items-center text-blue-500">
                   <ArrowDown className="mr-1 h-4 w-4" />
                   {formatTemp(day.temp_min)}
@@ -102,7 +102,7 @@ export function WeatherForecast({ data }: WeatherForecastProps) {
               </div>
 
               {/* Nem + Rüzgar */}
-              <div className="flex justify-end gap-2">
+              <div className="flex flex-wrap justify-start sm:justify-end gap-2">
                 <span className="flex items-center gap-1">
                   <Droplets className="h-4 w-4 text-blue-500" />
                   <span className="text-sm">{day.humidity}%</span>
